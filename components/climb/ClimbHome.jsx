@@ -81,7 +81,7 @@ export default function ClimbHome() {
                     SUMMIT
                   </text>
                   <text className="summit-s" x="1038" y="176">
-                    [ Mount Drachenfels · 5,378 m ]
+                    [ 5,378 m ]
                   </text>
                 </g>
               </svg>
