@@ -289,6 +289,14 @@ export function runIntro(root, { scene = null, onDone } = {}) {
     skip() {
       if (!finished && time < TIMING.dip[0]) time = TIMING.dip[0];
     },
+    // End now, with everything in its final place
+    finish() {
+      if (finished) return;
+      api.pause();
+      render(DURATION);
+      finished = true;
+      onDone?.();
+    },
     get time() {
       return time;
     },

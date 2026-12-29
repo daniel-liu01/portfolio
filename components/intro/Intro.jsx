@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { runIntro } from "./runIntro";
 import "./Intro.css";
 
-export const INTRO_KEY = "portfolio-intro-seen";
+const INTRO_KEY = "portfolio-intro-seen";
 const NAME = "Daniel Liu";
 const LOOK = "seam"; // "outline", "filled", "split", "seam" or "inline"
 
@@ -33,19 +33,23 @@ function Piece({ id, children }) {
   );
 }
 
-// True once the intro has played or been skipped, until the next full page load
-let settled = false;
+// Set once the intro has played or been skipped, until the next full page load.
+// Kept on window so a live code update in development can't replay it.
+const SETTLED = "__introSettled";
 
 // Did this page load come from refreshing the homepage itself?
 function homeRefreshed() {
   const [nav] = performance.getEntriesByType("navigation");
-  return nav?.type === "reload" && new URL(nav.name).pathname === "/";
+  // A tab the browser put to sleep also counts as a reload when it wakes: not a refresh
+  return (
+    nav?.type === "reload" && !document.wasDiscarded && new URL(nav.name).pathname === "/"
+  );
 }
 
 // Plays on the first homepage visit and on every refresh of it, but not when coming
 // back to it. Keep in step with the intro-skip check in app/layout.js.
 function shouldSkip() {
-  if (settled) return true;
+  if (window[SETTLED]) return true;
   try {
     if (sessionStorage.getItem(INTRO_KEY) && !homeRefreshed()) return true;
   } catch {}
@@ -61,7 +65,7 @@ export default function Intro() {
 
   useLayoutEffect(() => {
     if (shouldSkip()) {
-      settled = true;
+      window[SETTLED] = true;
       setGone(true);
       return undefined;
     }
@@ -70,7 +74,7 @@ export default function Intro() {
     const intro = runIntro(ref.current, {
       scene: document.getElementById("world"),
       onDone: () => {
-        settled = true;
+        window[SETTLED] = true;
         try {
           sessionStorage.setItem(INTRO_KEY, "1");
         } catch {}
@@ -102,11 +106,18 @@ export default function Intro() {
       }
       intro.skip();
     };
+    // Leaving the tab ends the intro, so it never carries on over the homepage later
+    const leave = () => {
+      if (!document.hidden) return;
+      cancelled = true;
+      intro.finish();
+    };
     const el = ref.current;
     el.addEventListener("wheel", block, { passive: false });
     el.addEventListener("touchmove", block, { passive: false });
     el.addEventListener("click", intro.skip);
     window.addEventListener("keydown", key);
+    document.addEventListener("visibilitychange", leave);
 
     return () => {
       cancelled = true;
@@ -114,6 +125,7 @@ export default function Intro() {
       el.removeEventListener("touchmove", block);
       el.removeEventListener("click", intro.skip);
       window.removeEventListener("keydown", key);
+      document.removeEventListener("visibilitychange", leave);
       intro.destroy();
     };
   }, []);

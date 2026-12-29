@@ -7,13 +7,13 @@
   z-index: 90; /* above .site-nav (20), below .custom-cursor (9999) */
   overflow: hidden;
   color: var(--intro-ink);
-  /* If the script never runs, get out of the way */
-  animation: intro-failsafe 0s 14s forwards;
 }
 
 /* White from the first paint, before the script has drawn the sheets */
 .intro:not(.is-ready) {
   background: var(--intro-paper);
+  /* If the script never runs, get out of the way */
+  animation: intro-failsafe 0s 14s forwards;
 }
 
 .intro:not(.is-ready) .intro-lockup {

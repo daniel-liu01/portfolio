@@ -39,7 +39,7 @@ const themeScript = `
       document.documentElement.classList.toggle('dark', dark);
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
       var nav = performance.getEntriesByType('navigation')[0];
-      var refreshed = nav && nav.type === 'reload';
+      var refreshed = nav && nav.type === 'reload' && !document.wasDiscarded;
       if ((sessionStorage.getItem('portfolio-intro-seen') && !refreshed) || location.hash === '#steps' ||
           matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('intro-skip');
