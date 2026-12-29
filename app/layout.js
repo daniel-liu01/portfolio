@@ -38,6 +38,10 @@ const themeScript = `
       var dark = t === 'dark';
       document.documentElement.classList.toggle('dark', dark);
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      if (sessionStorage.getItem('portfolio-intro-seen') || location.hash === '#steps' ||
+          matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('intro-skip');
+      }
     } catch (e) {}
   })();
 `;

@@ -488,7 +488,7 @@ export function runClimb(root) {
       for (const el of stack) {
         if (
           nav.contains(el) ||
-          el.closest(".site-nav, .gauge, .cards, .finale, .skip, .cue, .trail-link, .wide-title")
+          el.closest(".intro, .site-nav, .gauge, .cards, .finale, .skip, .cue, .trail-link, .wide-title")
         ) {
           continue;
         }
