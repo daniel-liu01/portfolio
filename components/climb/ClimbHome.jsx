@@ -145,7 +145,22 @@ export default function ClimbHome() {
             <div className="cards" id="cards" />
 
             <section className="finale" id="finale" aria-label="Introduction">
-              <div className="finale-bg" aria-hidden="true" />
+              {/* A block of ice under a snow cap */}
+              <div className="finale-bg" aria-hidden="true">
+                <div className="ice-block">
+                  <svg className="ice-drift" viewBox="0 0 540 70" preserveAspectRatio="none">
+                    <path className="ice-drift-back" d="M0 14C70-6 150 8 230 26C310 42 380 40 460 70H0Z" />
+                    <path d="M0 34C60 14 130 24 200 38C270 52 330 50 390 70H0Z" />
+                  </svg>
+                </div>
+                <svg className="ice-tail" viewBox="480 215 53 52">
+                  <path d="M520 225L531.93 258.38C533.4 262.64 529.8 266.92 525.34 266.22L485.97 260H492C507.46 260 520 247.46 520 232Z" />
+                </svg>
+                <svg className="ice-cap" viewBox="0 0 540 64" preserveAspectRatio="none">
+                  <path className="ice-cap-shade" transform="translate(0 6)" d="M-5 44C-9 22 4 4 30 5C70-3 120 3 170 1C240-4 300 5 360 2C420-3 470 4 512 3C536 4 548 20 545 40C544 52 532 54 528 44C523 32 510 30 498 33C486 36 484 50 474 50C463 50 464 34 450 29C420 22 380 24 350 27C336 29 334 38 326 38C317 38 316 28 300 26C240 20 190 24 150 27C134 29 134 44 122 44C110 44 112 31 96 30C76 28 66 32 60 40C54 50 44 50 40 42C36 34 26 36 20 44C14 56-2 58-5 44Z" />
+                  <path d="M-5 44C-9 22 4 4 30 5C70-3 120 3 170 1C240-4 300 5 360 2C420-3 470 4 512 3C536 4 548 20 545 40C544 52 532 54 528 44C523 32 510 30 498 33C486 36 484 50 474 50C463 50 464 34 450 29C420 22 380 24 350 27C336 29 334 38 326 38C317 38 316 28 300 26C240 20 190 24 150 27C134 29 134 44 122 44C110 44 112 31 96 30C76 28 66 32 60 40C54 50 44 50 40 42C36 34 26 36 20 44C14 56-2 58-5 44Z" />
+                </svg>
+              </div>
               <h2>Hi, I&rsquo;m Daniel!</h2>
               <p className="body">
                 I&rsquo;m a product designer based in Vancouver. I create with empathy, bringing
