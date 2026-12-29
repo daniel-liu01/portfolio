@@ -33,9 +33,21 @@ function Piece({ id, children }) {
   );
 }
 
+// True once the intro has played or been skipped, until the next full page load
+let settled = false;
+
+// Did this page load come from refreshing the homepage itself?
+function homeRefreshed() {
+  const [nav] = performance.getEntriesByType("navigation");
+  return nav?.type === "reload" && new URL(nav.name).pathname === "/";
+}
+
+// Plays on the first homepage visit and on every refresh of it, but not when coming
+// back to it. Keep in step with the intro-skip check in app/layout.js.
 function shouldSkip() {
+  if (settled) return true;
   try {
-    if (sessionStorage.getItem(INTRO_KEY)) return true;
+    if (sessionStorage.getItem(INTRO_KEY) && !homeRefreshed()) return true;
   } catch {}
   return (
     window.location.hash === "#steps" ||
@@ -49,6 +61,7 @@ export default function Intro() {
 
   useLayoutEffect(() => {
     if (shouldSkip()) {
+      settled = true;
       setGone(true);
       return undefined;
     }
@@ -57,6 +70,7 @@ export default function Intro() {
     const intro = runIntro(ref.current, {
       scene: document.getElementById("world"),
       onDone: () => {
+        settled = true;
         try {
           sessionStorage.setItem(INTRO_KEY, "1");
         } catch {}

@@ -132,6 +132,7 @@ html.intro-skip .intro {
 .intro-name span {
   position: relative;
   transform-origin: 50% var(--base, 80%);
+  will-change: transform; /* own layer: moved, not redrawn, on every frame */
 }
 
 /* The cut sits in the gap between the dot and the stem of the i */
@@ -149,6 +150,7 @@ html.intro-skip .intro {
 .intro-dot {
   position: absolute;
   inset: 0;
+  will-change: transform;
   clip-path: inset(-1em -1em calc(100% - var(--cut)));
 }
 
