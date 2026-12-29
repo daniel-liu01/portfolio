@@ -138,6 +138,7 @@ export default function Intro() {
         <path className="intro-sky" />
         <path className="intro-paper" />
       </svg>
+      <i className="intro-cap" />
       <div className="intro-lockup">
         <p className="intro-name">
           <i className="intro-base" />

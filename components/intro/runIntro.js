@@ -142,6 +142,7 @@ export function runIntro(root, { scene = null, onDone } = {}) {
   const seam = $(".intro-seam");
   const paper = $(".intro-paper");
   const sky = $(".intro-sky");
+  const cap = $(".intro-cap");
 
   let W, H, logoW, logoH, gap, nameW, baseline, em;
   let time = 0;
@@ -242,6 +243,8 @@ export function runIntro(root, { scene = null, onDone } = {}) {
     // 3. Tug down, then pull up. The lockup is fixed to the white sheet.
     const [a, b] = TIMING.pull;
     const edge = sheet(paper, EASE.pull(span([a, b], t)));
+    root.classList.toggle("is-lifting", t > a);
+    cap.style.display = edge > 4 ? "" : "none";
     sheet(sky, EASE.pull(span([a + TIMING.chase, b + TIMING.chase], t)));
     const tug = Math.sin((Math.PI / 2) * EASE.tug(span(TIMING.dip, t))) * logoH * 0.14;
     lockup.style.transform = `translateY(${edge - H + tug}px)`;

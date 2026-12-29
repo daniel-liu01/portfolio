@@ -7,11 +7,24 @@
   z-index: 90; /* above .site-nav (20), below .custom-cursor (9999) */
   overflow: hidden;
   color: var(--intro-ink);
+  /* White from the first paint. Safari also colors its bars from this, not from the drawn sheets */
+  background: var(--intro-paper);
 }
 
-/* White from the first paint, before the script has drawn the sheets */
-.intro:not(.is-ready) {
+/* The white sheet is moving: let the page show underneath */
+.intro.is-lifting {
+  background: none;
+}
+
+/* Keeps Safari's top bar white until the sheet has passed it */
+.intro-cap {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
   background: var(--intro-paper);
+}
+
+.intro:not(.is-ready) {
   /* If the script never runs, get out of the way */
   animation: intro-failsafe 0s 14s forwards;
 }
