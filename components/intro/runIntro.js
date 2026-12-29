@@ -7,14 +7,21 @@ export const TIMING = {
   bowl: [1.62, 2.3], // slides up from the bottom
   foot: [1.7, 2.4], // slides in from the right and bumps the stem
   seam: [2.42, 2.8], // white line draws on where bowl and foot cross ("seam" look only)
-  crouch: [2.7, 2.88], // logo squashes down, ready to jump
-  hop: [2.88, 3.2], // hops left while shrinking; its landing knocks the letters up
-  dip: [4.3, 4.6], // small downward tug before the pull
-  pull: [4.52, 5.42], // white sheet goes up
+  // the finished logo holds still here before it moves
+  crouch: [3.5, 3.68], // logo squashes down, ready to jump
+  hop: [3.68, 4], // hops left while shrinking; its landing knocks the letters up
+  dip: [5.1, 5.4], // small downward tug before the pull
+  pull: [5.32, 6.22], // white sheet goes up
   chase: 0.15, // sky sheet follows this much later
   settle: 0.35, // mountain comes to rest this long after the sky sheet has gone
 };
 export const DURATION = TIMING.pull[1] + TIMING.chase + TIMING.settle;
+
+// With a mouse or trackpad. Phones and tablets use 1 for both.
+const DESKTOP = {
+  size: 0.9, // logo and name
+  rollSpeed: 0.81, // pace of each tumble; everything after the roll plays at 1
+};
 
 const BIG = 1.5; // logo scale before the name appears
 
@@ -73,13 +80,16 @@ const spring = (x, fade, speed) => (x <= 0 ? 0 : Math.exp(-fade * x) * Math.sin(
 // Height of a thrown object: up from 0, back to 0 when x = 1, reaching `peak` halfway
 const arc = (x, peak) => (x <= 0 || x >= 1 ? 0 : 4 * peak * x * (1 - x));
 
+// Whole half turns needed to cover `reach`, so the stem ends upright
+const countTurns = (reach) => Math.max(2, Math.ceil(reach / (STEM.right - STEM.left + STEM.height)));
+
 // SVG transform for the stem at time t. `reach` is the distance it has to cover.
 function rollStem(t, reach) {
   const { left, right, height, ground } = STEM;
   const width = right - left;
   const stride = width + height; // ground covered by one half turn
   const [a, b] = TIMING.roll;
-  const turns = Math.max(2, Math.ceil(reach / stride)); // whole half turns, so it ends upright
+  const turns = countTurns(reach);
 
   // Fast at first, and still carrying some speed when it tips upright
   const exit = Math.min(2.6, turns * 0.8);
@@ -138,6 +148,12 @@ export function runIntro(root, { scene = null, onDone } = {}) {
   let raf = 0;
   let last = 0;
   let finished = false;
+  let rollSpeed = 1;
+  const desktop = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (desktop) root.style.setProperty("--intro-size", DESKTOP.size);
+
+  // Distance the stem has to cover, in logo units
+  const stemReach = () => (W / 2) * (87.48 / logoH / BIG) - 20;
 
   function measure() {
     W = root.clientWidth;
@@ -149,6 +165,11 @@ export function runIntro(root, { scene = null, onDone } = {}) {
     baseline = $(".intro-base").offsetTop;
     em = parseFloat(getComputedStyle(name).fontSize);
     name.style.setProperty("--base", `${baseline}px`);
+    if (desktop) {
+      // A smaller stem can need an extra tumble to cross: give it more time, not a faster roll
+      const reach = stemReach();
+      rollSpeed = (DESKTOP.rollSpeed * countTurns((reach + 20) * DESKTOP.size - 20)) / countTurns(reach);
+    }
   }
 
   // A sheet whose lower edge arches upward in the middle while it moves.
@@ -167,7 +188,7 @@ export function runIntro(root, { scene = null, onDone } = {}) {
 
     // 1. The stem rolls in, then the bowl and foot slide in with a small overshoot
     const unit = (87.48 / logoH) / BIG;
-    pieces.stem.setAttribute("transform", rollStem(t, (W / 2) * unit - 20));
+    pieces.stem.setAttribute("transform", rollStem(t, stemReach()));
     const rise =
       ((H / 2) * unit + 58) * (1 - EASE.arrive(span(TIMING.bowl, t))) -
       BUMP.push * spring(t - TIMING.bowl[1], 10, 20);
@@ -236,7 +257,9 @@ export function runIntro(root, { scene = null, onDone } = {}) {
     // Cap the step so a busy main thread slows the intro instead of skipping it
     const dt = Math.min(0.034, last ? (now - last) / 1000 : 0);
     last = now;
-    render(Math.min(DURATION, time + dt));
+    // Back to full speed by the time the bowl sets off
+    const speed = lerp(rollSpeed, 1, span([TIMING.roll[1], TIMING.bowl[0]], time));
+    render(Math.min(DURATION, time + dt * speed));
     if (time >= DURATION) {
       finished = true;
       raf = 0;

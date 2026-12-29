@@ -8,7 +8,7 @@
   overflow: hidden;
   color: var(--intro-ink);
   /* If the script never runs, get out of the way */
-  animation: intro-failsafe 0s 12s forwards;
+  animation: intro-failsafe 0s 14s forwards;
 }
 
 /* White from the first paint, before the script has drawn the sheets */
@@ -45,7 +45,7 @@ html.intro-skip .intro {
 }
 
 .intro-lockup {
-  --h: min(15vw, 104px);
+  --h: calc(min(15vw, 104px) * var(--intro-size, 1)); /* --intro-size is set by runIntro */
   position: absolute;
   left: 50%;
   top: 50%;
