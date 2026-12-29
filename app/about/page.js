@@ -4,6 +4,7 @@ import ScrollFade from "@/components/ScrollFade";
 import ScrollToTopOnHash from "@/components/ScrollToTopOnHash";
 import AboutMeSection from "./AboutMeSection";
 import styles from "./page.module.css";
+import { photo } from "@/lib/photo";
 
 export const metadata = {
   title: "About | Daniel Liu",
@@ -236,21 +237,24 @@ export default function AboutPage() {
               <div className={styles.contactCollage}>
                 <div className={styles.contactPlaceholder}>
                   <img
-                    src="/about/1.jpeg"
+                    {...photo("/about/1.jpeg", "50vw")}
+                    loading="lazy"
                     alt=""
                     className={styles.contactCollageImg}
                   />
                 </div>
                 <div className={styles.contactPlaceholder}>
                   <img
-                    src="/about/3.jpg"
+                    {...photo("/about/3.jpg", "50vw")}
+                    loading="lazy"
                     alt=""
                     className={styles.contactCollageImg}
                   />
                 </div>
                 <div className={styles.contactPlaceholder}>
                   <img
-                    src="/about/2.jpg"
+                    {...photo("/about/2.jpg", "50vw")}
+                    loading="lazy"
                     alt=""
                     className={styles.contactCollageImg}
                   />

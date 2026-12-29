@@ -7,6 +7,7 @@ import ContentSection from "@/components/project/ContentSection";
 import ScrollFade from "@/components/ScrollFade";
 import BackToTop from "@/components/BackToTop";
 import ScrollProgress from "@/components/ScrollProgress";
+import { photo } from "@/lib/photo";
 
 export const metadata = {
   title: "Kofi | Daniel Liu",
@@ -93,7 +94,7 @@ export default function KofiPage() {
             variant="textLeftImagesRight"
             rightContent={
               <img
-                src="/kofi/initial.png"
+                {...photo("/kofi/initial.png")}
                 alt="Initial Kofi label design on short can: KOFI logo, Premium Cold Brew Coffee, nutrition facts, and bilingual details"
                 className="content-section-image-single"
               />
@@ -189,7 +190,7 @@ export default function KofiPage() {
             rightContentNoShadow
             rightContent={
               <img
-                src="/kofi/assets.png"
+                {...photo("/kofi/assets.png")}
                 alt="Kofi branding: KOFI logo strip, coffee bean illustrations, halftone pattern, and smiley face icon"
                 className="content-section-image-single"
               />
@@ -222,11 +223,11 @@ export default function KofiPage() {
                 className={`${styles.variationsGrid} ${styles.kofiImagesNoBgVariations}`}
               >
                 <img
-                  src="/kofi/mochaFinal.png"
+                  {...photo("/kofi/mochaFinal.png")}
                   alt="Kofi Premium Cozy Mocha Latte"
                 />
                 <img
-                  src="/kofi/midnightFinal.png"
+                  {...photo("/kofi/midnightFinal.png")}
                   alt="Kofi Premium Midnight Dark Roast Coffee"
                 />
               </div>

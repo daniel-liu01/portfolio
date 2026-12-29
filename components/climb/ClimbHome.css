@@ -64,6 +64,29 @@ html.climb-page body {
   contain: layout paint;
 }
 
+/* Hit-testable so the nav can read the color behind it; nothing in here is interactive */
+.climb-home .world {
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.climb-home .world #trail,
+.climb-home .world .pg {
+  pointer-events: none;
+}
+
+/* The stars only show at night: don't run 110 animations behind the day sky */
+html:not(.dark) .climb-home .stars {
+  visibility: hidden;
+  transition: opacity 0.6s, visibility 0s 0.6s;
+}
+
+html:not(.dark) .climb-home .stars i {
+  animation: none;
+  opacity: 0.6;
+}
+
 .climb-home .world {
   --cam-s: 1;
   --cam-tx: 0px;

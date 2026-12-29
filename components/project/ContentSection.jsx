@@ -1,5 +1,6 @@
 import Image from "next/image";
 import "./ContentSection.css";
+import { photo } from "@/lib/photo";
 
 /**
  * Reusable content section for project pages. Layout depends on variant.
@@ -103,7 +104,7 @@ function ContentSection({
       </div>
       {variant === "textRight" && bottomImage && (
         <div className="content-section-bottom-image">
-          <img src={bottomImage.src} alt={bottomImage.alt} />
+          <img {...photo(bottomImage.src)} alt={bottomImage.alt} />
         </div>
       )}
       {variant === "textRight" && bottomImages && bottomImages.length >= 2 && (
@@ -129,7 +130,7 @@ function ContentSection({
                   style={{ objectFit: "cover" }}
                 />
               ) : (
-                <img src={img.src} alt={img.alt} />
+                <img {...photo(img.src)} alt={img.alt} />
               )}
             </div>
           ))}

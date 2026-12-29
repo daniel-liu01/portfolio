@@ -8,6 +8,7 @@ import ScrollFade from "@/components/ScrollFade";
 import BackToTop from "@/components/BackToTop";
 import ScrollProgress from "@/components/ScrollProgress";
 import LevelUpWorkoutImage from "./LevelUpWorkoutImage";
+import { photo } from "@/lib/photo";
 
 export const metadata = {
   title: "LevelUp | Daniel Liu",
@@ -94,7 +95,7 @@ export default function LevelUpPage() {
               </div>
               <div className={styles.levelupIntroImageRow}>
                 <img
-                  src="/levelup/muscle.png"
+                  {...photo("/levelup/muscle.png")}
                   alt="LevelUp pink companion character flexing"
                   className={styles.levelupIntroImage}
                 />
@@ -158,7 +159,7 @@ export default function LevelUpPage() {
             rightContentNoShadow
             rightContent={
               <img
-                src="/levelup/initial.png"
+                {...photo("/levelup/initial.png")}
                 alt="LevelUp initial mockups — home, steps, Push Day workout, rest time minigame"
                 className="content-section-image-single"
               />
@@ -185,7 +186,7 @@ export default function LevelUpPage() {
             rightContentNoShadow
             rightContent={
               <img
-                src="/levelup/finalSlime.png"
+                {...photo("/levelup/finalSlime.png")}
                 alt="LevelUp virtual pet evolution — simple face to evolved pink slime with flexing biceps"
                 className="content-section-image-single"
               />
@@ -212,7 +213,7 @@ export default function LevelUpPage() {
             rightContentNoShadow
             rightContent={
               <img
-                src="/levelup/slimes.png"
+                {...photo("/levelup/slimes.png")}
                 alt="LevelUp slime character expressions and poses — neutral, sleepy, flexing, happy, dashing, level up, angry"
                 className="content-section-image-single"
               />
@@ -240,7 +241,7 @@ export default function LevelUpPage() {
             rightContentNoShadow
             rightContent={
               <img
-                src="/levelup/Workout.png"
+                {...photo("/levelup/Workout.png")}
                 alt="LevelUp workout illustration — barbell bench press isometric and exercise card"
                 className="content-section-image-single"
               />
@@ -270,7 +271,7 @@ export default function LevelUpPage() {
             rightContentNoShadow
             rightContent={
               <img
-                src="/levelup/midfi.png"
+                {...photo("/levelup/midfi.png")}
                 alt="LevelUp mid-fi mockups — home with pink companion and workout list, new workout plan screen"
                 className="content-section-image-single"
               />
@@ -364,7 +365,7 @@ export default function LevelUpPage() {
             rightContentNoShadow
             rightContent={
               <img
-                src="/levelup/minigames.png"
+                {...photo("/levelup/minigames.png")}
                 alt="LevelUp minigame screens — timer, basketball hoop, rest time"
                 className="content-section-image-single"
               />
@@ -446,7 +447,7 @@ export default function LevelUpPage() {
             rightContentNoShadow
             rightContent={
               <img
-                src="/levelup/lvlhome.png"
+                {...photo("/levelup/lvlhome.png")}
                 alt="LevelUp home screen — pet level and experience progression from Lvl 30 to Lvl 98"
                 className="content-section-image-single"
               />
@@ -487,7 +488,7 @@ export default function LevelUpPage() {
             rightContentNoShadow
             rightContent={
               <img
-                src="/levelup/retro.png"
+                {...photo("/levelup/retro.png")}
                 alt="LevelUp slime characters — sleepy with Zzz and angry expression"
                 className="content-section-image-single"
               />

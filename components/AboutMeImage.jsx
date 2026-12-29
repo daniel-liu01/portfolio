@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { photo } from "@/lib/photo";
 
 const IMAGES = {
   light: { doodle: "/about/doodle.png", pow: "/about/pow.png" },
@@ -50,7 +51,7 @@ export default function AboutMeImage({ className = "", onPow }) {
 
   return (
     <img
-      src={src}
+      {...photo(src)}
       alt={alt}
       className={className}
       onClick={handleClick}

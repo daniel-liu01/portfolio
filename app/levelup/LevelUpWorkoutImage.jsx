@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { photo } from "@/lib/photo";
 
 const LIGHT_IMG = "/levelup/bad.png";
 const DARK_IMG = "/levelup/badDark.png";
@@ -30,7 +31,7 @@ export default function LevelUpWorkoutImage() {
 
   return (
     <img
-      src={src}
+      {...photo(src)}
       alt="LevelUp Push Day workout screen with annotations on clarity and navigation"
       className="content-section-image-single"
     />

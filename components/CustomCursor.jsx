@@ -60,8 +60,15 @@ export default function CustomCursor() {
           y: lerp(next[i].y, next[i - 1].y, LERP),
         };
       }
-      trailRef.current = next;
-      setTrail(next);
+      const moved = next.some(
+        (t, i) =>
+          Math.abs(t.x - trailRef.current[i].x) > 0.01 ||
+          Math.abs(t.y - trailRef.current[i].y) > 0.01
+      );
+      if (moved) {
+        trailRef.current = next;
+        setTrail(next);
+      }
       rafRef.current = requestAnimationFrame(animate);
     };
 

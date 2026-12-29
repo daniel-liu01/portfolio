@@ -397,6 +397,7 @@ export function runClimb(root) {
   let cur = 0;
   let raf = 0;
   let lastTs = 0;
+  let navTs = 0;
   let lastS = 0;
   let amp = 0;
   let dir = 1;
@@ -474,11 +475,6 @@ export function runClimb(root) {
         [r.left + r.width * 0.8, y],
       );
     });
-    const trail = $("#trail");
-    const prevWorld = world.style.pointerEvents;
-    const prevTrail = trail?.style.pointerEvents;
-    world.style.pointerEvents = "auto";
-    if (trail) trail.style.pointerEvents = "none";
     let maxLum = 0;
     let sum = 0;
     let n = 0;
@@ -501,8 +497,6 @@ export function runClimb(root) {
       sum += lum;
       n += 1;
     });
-    world.style.pointerEvents = prevWorld;
-    if (trail) trail.style.pointerEvents = prevTrail || "";
     if (!n) return 0.2;
     return maxLum * 0.65 + (sum / n) * 0.35;
   }
@@ -519,7 +513,16 @@ export function runClimb(root) {
     html.classList.toggle("climb-nav-on-light", navOnLight);
   }
 
+  // Skip attribute writes that change nothing: each one makes the browser redo SVG work
+  const written = new WeakMap();
+  function setAttr(e, name, value) {
+    if (written.get(e) === value) return;
+    written.set(e, value);
+    e.setAttribute(name, value);
+  }
+
   const LOCK = KC;
+  let wideSynced = false;
   let wideUnlocked = false;
   function snapToLock() {
     const r = climb.getBoundingClientRect();
@@ -581,11 +584,14 @@ export function runClimb(root) {
     const tx = vw / 2 - cam.cx * cam.s;
     const ty = vh / 2 - cam.cy * cam.s;
     world.style.transform = `translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0) scale(${cam.s.toFixed(5)})`;
-    world.style.setProperty("--cam-s", cam.s.toFixed(4));
-    world.style.setProperty("--cam-tx", `${tx.toFixed(1)}px`);
-    world.style.setProperty("--cam-ty", `${ty.toFixed(1)}px`);
-    world.style.setProperty("--stage-w", `${vw}px`);
-    updateNavContrast();
+    // Set on the title that uses them, not on the world: there they would restyle the whole scene
+    if (wideTitle && (u > 0 || !wideSynced)) {
+      wideSynced = u === 0;
+      wideTitle.style.setProperty("--cam-s", cam.s.toFixed(4));
+      wideTitle.style.setProperty("--cam-tx", `${tx.toFixed(1)}px`);
+      wideTitle.style.setProperty("--cam-ty", `${ty.toFixed(1)}px`);
+      wideTitle.style.setProperty("--stage-w", `${vw}px`);
+    }
 
     const v = Math.abs(S - lastS);
     lastS = S;
@@ -604,19 +610,19 @@ export function runClimb(root) {
 
     for (let i = 0; i < prints.length; i++) {
       const o = clamp((S - prints[i].s - 6) / 30, 0, 1);
-      prints[i].e.setAttribute("opacity", (o * 0.9).toFixed(3));
+      setAttr(prints[i].e, "opacity", (o * 0.9).toFixed(3));
     }
     setRoute(S);
     for (let j = 0; j < flags.length; j++) {
       const a = ss(wayT[j] - 0.028, wayT[j] - 0.004, t);
       const sc = a * (1 + 0.1 * Math.sin(Math.PI * a));
-      flags[j].setAttribute("transform", `scale(${sc.toFixed(3)})`);
+      setAttr(flags[j], "transform", `scale(${sc.toFixed(3)})`);
     }
 
     summitEl.classList.toggle("reached", t > 0.995);
     cue.style.opacity = (0.8 * (1 - ss(0, 0.025, p))).toFixed(3);
     fadeEl.style.opacity = ss(0.94, 1, pp).toFixed(3);
-    stage.style.setProperty("--p", p.toFixed(4));
+    box.style.transform = `translateY(${(p * -60).toFixed(2)}px)`;
 
     gauge.style.setProperty("--t", t.toFixed(4));
     const gv = ss(0.045, 0.085, p);
@@ -661,8 +667,6 @@ export function runClimb(root) {
       seeWork.tabIndex = trailLive ? 0 : -1;
     }
     if (fin) {
-      const pr = pg.getBoundingClientRect();
-      const sr = stage.getBoundingClientRect();
       if (mobile) {
         finale.style.left = "12px";
         finale.style.right = "12px";
@@ -670,6 +674,8 @@ export function runClimb(root) {
         finale.style.top = "auto";
         finale.style.bottom = "calc(12px + env(safe-area-inset-bottom, 0px))";
       } else {
+        const pr = pg.getBoundingClientRect();
+        const sr = stage.getBoundingClientRect();
         const fw = finale.offsetWidth || 520;
         const fh = finale.offsetHeight || 240;
         let left = pr.left - sr.left - fw - 72;
@@ -684,6 +690,7 @@ export function runClimb(root) {
       }
     }
     rangeEl.style.opacity = ss(0, 0.55, u).toFixed(3);
+    rangeEl.style.visibility = u > 0 ? "" : "hidden"; // don't draw the far mountains while unseen
     nextEl.style.opacity = ss(0.5, 0.95, u).toFixed(3);
     updateWideTitle(u);
     stage.classList.toggle("is-wide", u > 0.12);
@@ -692,13 +699,21 @@ export function runClimb(root) {
     raf = 0;
     const dt = lastTs ? Math.min(48, ts - lastTs) : 16.7;
     lastTs = ts;
+    // Before render, while nothing has moved yet, so reading the page is cheap
+    if (ts - navTs >= 100) {
+      navTs = ts;
+      updateNavContrast();
+    }
     const ease = 1 - Math.pow(1 - 0.16, dt / 16.67);
     const dp = target - cur;
     if (Math.abs(dp) > 0.0002) cur += dp * ease;
     else cur = target;
     render(cur, ease);
     if (Math.abs(target - cur) > 0.0002 || busy || amp > 0) raf = requestAnimationFrame(frame);
-    else lastTs = 0;
+    else {
+      lastTs = 0;
+      updateNavContrast();
+    }
   }
   function kick() {
     if (!raf) raf = requestAnimationFrame(frame);
@@ -801,6 +816,11 @@ export function runClimb(root) {
     kick();
   };
   const onResize = () => {
+    // iOS fires this whenever its toolbars slide; the stage hasn't changed, so don't jump the camera
+    if (stage.clientWidth === vw && stage.clientHeight === vh) {
+      onScroll();
+      return;
+    }
     layout();
     readScroll();
     camReady = false;
@@ -870,7 +890,6 @@ export function runClimb(root) {
   };
 
   addEventListener("scroll", onScroll, { passive: true });
-  document.addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onResize);
   addEventListener("wheel", onWheel, { passive: false });
   addEventListener("touchstart", onTouchStart, { passive: true });
@@ -893,6 +912,7 @@ export function runClimb(root) {
   readScroll();
   cur = target;
   render(cur, 1);
+  updateNavContrast();
   kick();
   if (openAtWork) requestAnimationFrame(() => goToWork());
 
@@ -901,7 +921,6 @@ export function runClimb(root) {
     cancelWide();
     clearTitleReveal();
     removeEventListener("scroll", onScroll);
-    document.removeEventListener("scroll", onScroll);
     removeEventListener("resize", onResize);
     removeEventListener("wheel", onWheel);
     removeEventListener("touchstart", onTouchStart);

@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import "./MagazineViewer.css";
+import { photo } from "@/lib/photo";
 
 const PAGES = [
   "/magazine/cover.png",
@@ -74,7 +75,7 @@ export default function MagazineViewer() {
               </div>
               <div className="magazine-viewer-frame-image-wrap">
                 <img
-                  src={PAGES[currentIndex]}
+                  {...photo(PAGES[currentIndex])}
                   alt={`Magazine page ${currentIndex + 1} of ${PAGES.length}`}
                   className="magazine-viewer-image"
                 />
@@ -84,7 +85,7 @@ export default function MagazineViewer() {
             <>
               <div className="magazine-viewer-frame-image-wrap">
                 <img
-                  src={PAGES[currentIndex]}
+                  {...photo(PAGES[currentIndex])}
                   alt={`Magazine page ${currentIndex + 1} of ${PAGES.length}`}
                   className="magazine-viewer-image"
                 />
@@ -93,7 +94,7 @@ export default function MagazineViewer() {
             </>
           ) : (
             <img
-              src={PAGES[currentIndex]}
+              {...photo(PAGES[currentIndex])}
               alt={`Magazine page ${currentIndex + 1} of ${PAGES.length}`}
               className="magazine-viewer-image"
             />

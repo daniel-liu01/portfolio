@@ -8,6 +8,7 @@ import Quotes from "@/components/project/Quotes";
 import ScrollFade from "@/components/ScrollFade";
 import BackToTop from "@/components/BackToTop";
 import ScrollProgress from "@/components/ScrollProgress";
+import { photo } from "@/lib/photo";
 
 export const metadata = {
   title: "Forge | Daniel Liu",
@@ -120,7 +121,7 @@ export default function ForgePage() {
             }
             rightContent={
               <img
-                src="/forge/introMcok.png"
+                {...photo("/forge/introMcok.png")}
                 alt="Career Simulation app screens"
                 className="introduction-image"
               />
@@ -178,7 +179,7 @@ export default function ForgePage() {
             variant="textLeftImagesRight"
             rightContent={
               <img
-                src="/forge/initial.png"
+                {...photo("/forge/initial.png")}
                 alt="Forge app mockups: business dashboard, step-by-step guide, and document input screens"
                 className="content-section-image-single"
               />
@@ -330,7 +331,7 @@ export default function ForgePage() {
             variant="textLeftImagesRight"
             rightContent={
               <img
-                src="/forge/wireframe.png"
+                {...photo("/forge/wireframe.png")}
                 alt="Grayscale wireframes: Home screen, Plumbing detail, Daily work schedule, Mentorship screen"
                 className="content-section-image-single"
               />
@@ -356,7 +357,7 @@ export default function ForgePage() {
             variant="textLeftImagesRight"
             rightContent={
               <img
-                src="/forge/midfi.png"
+                {...photo("/forge/midfi.png")}
                 alt="Mid-fidelity prototype screens: Home, Plumbing detail, Pathways, Careers in Demand"
                 className="content-section-image-single"
               />
@@ -493,7 +494,7 @@ export default function ForgePage() {
             variant="textLeftImagesRight"
             rightContent={
               <img
-                src="/forge/testing.png"
+                {...photo("/forge/testing.png")}
                 alt="Usability testing participant feedback and SUS scores"
                 className="content-section-image-single"
               />

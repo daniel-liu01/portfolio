@@ -1,6 +1,7 @@
 import Footer from "@/components/layout/Footer";
 import Button from "@/components/ui/Button";
 import styles from "./page.module.css";
+import { photo } from "@/lib/photo";
 
 export const metadata = {
   title: "Contact | Daniel Liu",
@@ -33,13 +34,13 @@ export default function ContactPage() {
           </div>
           <div className={styles.illustration}>
             <img
-              src="/contact/cups.png"
+              {...photo("/contact/cups.png")}
               alt=""
               className={styles.cupsDesktop}
               aria-hidden
             />
             <img
-              src="/contact/mobileCups.png"
+              {...photo("/contact/mobileCups.png")}
               alt=""
               className={styles.cupsMobile}
               aria-hidden
