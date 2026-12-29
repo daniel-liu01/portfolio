@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import MountainScene from "./MountainScene";
+import MountainScene, { FarMountains } from "./MountainScene";
 import { runClimb } from "./runClimb";
 import "./ClimbHome.css";
 
@@ -32,28 +32,36 @@ export default function ClimbHome() {
 
             <h1 className="sr">Daniel Liu: UX/UI designer. Design, research and branding.</h1>
 
+            <div className="wide-title" id="wideTitle" aria-hidden="true">
+              <p className="wide-kicker">
+                Combining design, research, and branding to craft meaningful user experiences.
+              </p>
+              <p className="wide-name">
+                <span className="wide-first" aria-hidden="true">
+                  {"DANIEL".split("").map((ch, i) => (
+                    <span key={i} style={{ "--i": i }}>
+                      {ch}
+                    </span>
+                  ))}
+                </span>
+                <span className="wide-last" aria-hidden="true">
+                  {"LIU".split("").map((ch, i) => (
+                    <span key={i} style={{ "--i": i + 6 }}>
+                      {ch}
+                    </span>
+                  ))}
+                </span>
+              </p>
+            </div>
+            {/* Behind the main scene, moved by the same camera. Separate layers fade without redrawing */}
+            <div className="world world-far" id="far" aria-hidden="true">
+              <FarMountains />
+            </div>
+            <div className="world world-far" id="next" aria-hidden="true">
+              <svg id="nextSvg" width="2000" height="1125" viewBox="0 0 2000 1125" />
+            </div>
+
             <div className="world" id="world" aria-hidden="true">
-              <div className="wide-title" id="wideTitle" aria-hidden="true">
-                <p className="wide-kicker">
-                  Combining design, research, and branding to craft meaningful user experiences.
-                </p>
-                <p className="wide-name">
-                  <span className="wide-first" aria-hidden="true">
-                    {"DANIEL".split("").map((ch, i) => (
-                      <span key={i} style={{ "--i": i }}>
-                        {ch}
-                      </span>
-                    ))}
-                  </span>
-                  <span className="wide-last" aria-hidden="true">
-                    {"LIU".split("").map((ch, i) => (
-                      <span key={i} style={{ "--i": i + 6 }}>
-                        {ch}
-                      </span>
-                    ))}
-                  </span>
-                </p>
-              </div>
               <div className="ground" />
               <MountainScene />
               <svg id="trail" width="2000" height="1125" viewBox="0 0 2000 1125">

@@ -181,8 +181,7 @@ export function runClimb(root) {
     return up;
   });
 
-  const rangeSvg = $("#range");
-  const nextEl = el("g", { id: "nextflag" }, rangeSvg);
+  const nextEl = el("g", { id: "nextflag" }, $("#nextSvg"));
   el("line", { class: "next-pole", x1: "1500", y1: "-798", x2: "1500", y2: "-868" }, nextEl);
   el("path", { class: "next-flag", d: "M1500 -868 L1575 -848 L1500 -828 Z" }, nextEl);
   el("text", { class: "next-t", x: "1520", y: "-943" }, nextEl).textContent = "NEXT SUMMIT";
@@ -372,7 +371,8 @@ export function runClimb(root) {
 
   const html = document.documentElement;
   const summitEl = $("#summit");
-  const rangeEl = $("#range");
+  const farEl = $("#far");
+  const nextLayer = $("#next");
   const cue = $("#cue");
   const skip = $("#skip");
   const seeWork = $("#seeWork");
@@ -522,7 +522,6 @@ export function runClimb(root) {
   }
 
   const LOCK = KC;
-  let wideSynced = false;
   let wideUnlocked = false;
   function snapToLock() {
     const r = climb.getBoundingClientRect();
@@ -583,15 +582,15 @@ export function runClimb(root) {
       Math.abs(Math.log(w.s / cam.s)) > 0.0008;
     const tx = vw / 2 - cam.cx * cam.s;
     const ty = vh / 2 - cam.cy * cam.s;
-    world.style.transform = `translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0) scale(${cam.s.toFixed(5)})`;
-    // Set on the title that uses them, not on the world: there they would restyle the whole scene
-    if (wideTitle && (u > 0 || !wideSynced)) {
-      wideSynced = u === 0;
-      wideTitle.style.setProperty("--cam-s", cam.s.toFixed(4));
-      wideTitle.style.setProperty("--cam-tx", `${tx.toFixed(1)}px`);
-      wideTitle.style.setProperty("--cam-ty", `${ty.toFixed(1)}px`);
-      wideTitle.style.setProperty("--stage-w", `${vw}px`);
-    }
+    const camera = `translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0) scale(${cam.s.toFixed(5)})`;
+    world.style.transform = camera;
+    // Off during the climb, when they would only cost memory. They come on once the camera
+    // rests at the summit, so they are already drawn when it pulls back.
+    const farOn = u > 0 || (p > 0.998 && !busy);
+    [farEl, nextLayer].forEach((layer) => {
+      layer.classList.toggle("is-on", farOn);
+      if (farOn) layer.style.transform = camera;
+    });
 
     const v = Math.abs(S - lastS);
     lastS = S;
@@ -689,9 +688,9 @@ export function runClimb(root) {
         finale.style.width = "";
       }
     }
-    rangeEl.style.opacity = ss(0, 0.55, u).toFixed(3);
-    rangeEl.style.visibility = u > 0 ? "" : "hidden"; // don't draw the far mountains while unseen
-    nextEl.style.opacity = ss(0.5, 0.95, u).toFixed(3);
+    const farIn = ss(0, 0.55, u);
+    farEl.style.opacity = farIn.toFixed(3);
+    nextLayer.style.opacity = (farIn * ss(0.5, 0.95, u)).toFixed(3);
     updateWideTitle(u);
     stage.classList.toggle("is-wide", u > 0.12);
   }
