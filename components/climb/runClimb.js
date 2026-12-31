@@ -308,7 +308,7 @@ export function runClimb(root) {
   const KC = 0.82;
   function layout() {
     vw = stage.clientWidth || innerWidth;
-    vh = stage.clientHeight || innerHeight;
+    vh = cardsEl.clientHeight || innerHeight; // the stage itself runs on past the screen, see --over
     mobile = vw < 760;
     stage.classList.toggle("is-narrow", mobile);
     const Rx0 = 90;
@@ -551,7 +551,7 @@ export function runClimb(root) {
     const pp = p;
     p = Math.min(1, pp / KC);
     const u = clamp((pp - KC) / (1 - KC), 0, 1);
-    if (stage.clientWidth !== vw || stage.clientHeight !== vh) {
+    if (stage.clientWidth !== vw || cardsEl.clientHeight !== vh) {
       layout();
       camReady = false;
     }
@@ -680,7 +680,7 @@ export function runClimb(root) {
         let left = pr.left - sr.left - fw - 72;
         left = clamp(left, 24, Math.max(24, pr.left - sr.left - fw - 36));
         let top = pr.top - sr.top - fh - 24;
-        top = clamp(top, 88, Math.max(88, sr.height * 0.2));
+        top = clamp(top, 88, Math.max(88, vh * 0.2));
         finale.style.left = `${left.toFixed(1)}px`;
         finale.style.top = `${top.toFixed(1)}px`;
         finale.style.right = "auto";
@@ -816,7 +816,7 @@ export function runClimb(root) {
   };
   const onResize = () => {
     // iOS fires this whenever its toolbars slide; the stage hasn't changed, so don't jump the camera
-    if (stage.clientWidth === vw && stage.clientHeight === vh) {
+    if (stage.clientWidth === vw && cardsEl.clientHeight === vh) {
       onScroll();
       return;
     }

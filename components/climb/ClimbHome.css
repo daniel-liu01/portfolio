@@ -66,6 +66,49 @@ html.climb-page body {
   contain: layout paint;
 }
 
+/* The scene is drawn a little past the bottom of the screen (--over), so nothing shows below it
+   when a phone's toolbar slides away or the page lands between two pixels. The next section
+   covers the extra, and whatever sits at the bottom stays where it was. */
+.climb-home {
+  --small: 100vh;
+  --over: 2px;
+}
+
+@supports (height: 100svh) {
+  .climb-home {
+    --small: 100svh;
+    --over: calc(100lvh - var(--small) + 2px);
+  }
+}
+
+.climb-home .climb {
+  height: calc(790vh + var(--over));
+}
+
+.climb-home .stage {
+  height: calc(var(--small) + var(--over));
+}
+
+.climb-home .steps {
+  margin-top: calc(-1 * var(--over));
+}
+
+.climb-home .cards {
+  bottom: var(--over);
+}
+
+.climb-home .skip,
+.climb-home .cue,
+.climb-home .trail-link,
+.climb-home .finale {
+  margin-bottom: var(--over);
+}
+
+.climb-home .fade {
+  height: calc(22vh + var(--over));
+  background: linear-gradient(to bottom, transparent, var(--paper) calc(100% - var(--over)));
+}
+
 /* Hit-testable so the nav can read the color behind it; nothing in here is interactive */
 .climb-home .world {
   pointer-events: auto;

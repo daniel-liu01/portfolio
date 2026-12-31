@@ -62,8 +62,9 @@ export default function ClimbHome() {
             </div>
 
             <div className="world" id="world" aria-hidden="true">
-              <div className="ground" />
               <MountainScene />
+              {/* In front of the mountain, so its bottom edge can't show as a line in the snow */}
+              <div className="ground" />
               <svg id="trail" width="2000" height="1125" viewBox="0 0 2000 1125">
                 <path id="route" className="route" />
                 <g id="prints" />
